@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Flor y Santi · 12.03.27</title>
+<meta property="og:title" content="Flor y Santi · 12.03.27">
+<meta property="og:description" content="Nos casamos. Abrí la invitación y confirmá tu asistencia.">
+<meta property="og:image" content="https://matimurad.github.io/florysanti/assets/preview.jpg">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="portada">
+  <p class="sobre">Nos casamos</p>
+  <h1>Flor <span>y</span> Santi</h1>
+  <p class="fecha">12.03.27</p>
+  <a class="boton" href="#confirmar">Confirmar asistencia</a>
+</header>
+
+<section class="video">
+  <div class="marco">
+    <video id="v" src="assets/video.mp4" poster="assets/poster.jpg" autoplay muted loop playsinline></video>
+    <button type="button" id="sonido">Activar sonido</button>
+  </div>
+</section>
+
+<section class="cuenta oliva">
+  <h2>Falta poco</h2>
+  <div class="reloj">
+    <div><b id="d">0</b><small>días</small></div>
+    <div><b id="h">0</b><small>horas</small></div>
+    <div><b id="m">0</b><small>minutos</small></div>
+  </div>
+</section>
+
+<section class="datos">
+  <h2>La celebración</h2>
+  <p class="texto">Queremos compartir este día con las personas que más queremos.</p>
+  <dl>
+    <div><dt>Día</dt><dd>Viernes 12 de marzo de 2027</dd></div>
+    <div><dt>Hora</dt><dd data-k="hora">A confirmar</dd></div>
+    <div><dt>Lugar</dt><dd><span data-k="lugar">A confirmar</span><br><span data-k="direccion"></span></dd></div>
+    <div id="fila-vestimenta" hidden><dt>Vestimenta</dt><dd data-k="vestimenta"></dd></div>
+  </dl>
+  <a class="boton" id="mapa" target="_blank" rel="noopener" hidden>Cómo llegar</a>
+</section>
+
+<figure class="foto"><img src="assets/foto.jpg" alt="Flor y Santi riéndose, acostados sobre una manta" loading="lazy"></figure>
+
+<section class="confirmar" id="confirmar">
+  <h2>Confirmá tu asistencia</h2>
+  <p class="texto" id="plazo">Completá los datos de cada persona invitada.</p>
+  <form id="form" novalidate>
+    <div id="personas"></div>
+    <button type="button" class="secundario" id="agregar">+ Agregar acompañante</button>
+    <label>Un mensaje para los novios (opcional)
+      <textarea name="mensaje" rows="3" maxlength="500"></textarea>
+    </label>
+    <input type="text" name="web" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p id="aviso" role="alert"></p>
+    <button type="submit" class="boton">Enviar confirmación</button>
+  </form>
+  <div id="gracias" hidden>
+    <h2>¡Gracias!</h2>
+    <p class="texto" id="gracias-texto"></p>
+  </div>
+</section>
+
+<footer><p>Flor y Santi</p></footer>
+
+<template id="tpl">
+  <fieldset class="persona">
+    <legend></legend>
+    <label>Nombre y apellido
+      <input type="text" data-c="nombre" maxlength="80" autocomplete="name">
+    </label>
+    <p class="preg">¿Vas a asistir?</p>
+    <div class="opciones">
+      <label class="chip"><input type="radio" data-c="asiste" value="Sí"><span>Sí, voy</span></label>
+      <label class="chip"><input type="radio" data-c="asiste" value="No"><span>No puedo ir</span></label>
+    </div>
+    <div class="comida" hidden>
+      <p class="preg">Restricciones alimentarias</p>
+      <div class="opciones">
+        <label class="chip"><input type="checkbox" value="Vegetariana"><span>Vegetariana</span></label>
+        <label class="chip"><input type="checkbox" value="Vegana"><span>Vegana</span></label>
+        <label class="chip"><input type="checkbox" value="Sin TACC"><span>Celíaca / sin TACC</span></label>
+        <label class="chip"><input type="checkbox" value="Sin lactosa"><span>Sin lactosa</span></label>
+        <label class="chip"><input type="checkbox" value="Diabetes"><span>Diabetes</span></label>
+      </div>
+      <label>Otra restricción o alergia
+        <input type="text" data-c="otra" maxlength="200" placeholder="Si no tenés, dejalo vacío">
+      </label>
+    </div>
+    <button type="button" class="quitar">Quitar</button>
+  </fieldset>
+</template>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
