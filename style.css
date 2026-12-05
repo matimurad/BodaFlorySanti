@@ -63,16 +63,19 @@ form>.boton{justify-self:center}
 .barral{position:relative;margin-top:62px;padding-top:2px}
 .barral::before{content:"";position:absolute;left:2px;right:2px;top:10px;height:5px;border-radius:5px;background:linear-gradient(#fbeec6,#c9a45c 45%,#7d6230);box-shadow:0 5px 8px #00000026}
 .barral::after{content:"";position:absolute;left:14px;right:14px;top:-92px;height:103px;border-inline:2px solid #b8975466;pointer-events:none}
-#percheros{position:relative;z-index:1;display:flex;justify-content:center;height:340px;touch-action:pan-y}
-.prenda{position:relative;flex:0 0 8.6%;height:100%;padding:0;border:0;background:none;cursor:pointer;transition:flex-basis .6s cubic-bezier(.3,.8,.3,1)}
-.prenda svg{position:absolute;top:0;left:50%;height:320px;width:149px;transform-origin:50% 10px;transform:translateX(-50%) scaleX(.34);filter:drop-shadow(4px 8px 7px #2a1c0c55) brightness(.93);transition:transform .6s cubic-bezier(.3,.8,.3,1),filter .6s}
-.prenda.activa{flex-basis:38%;z-index:2}
-.prenda.activa svg{transform:translateX(-50%) scale(1.04);filter:drop-shadow(0 18px 16px #2a1c0c59);animation:mecer 1.4s ease-out}
+#percheros{position:relative;z-index:1;height:340px;overflow:hidden;touch-action:pan-y}
+.prenda{position:absolute;top:0;left:50%;width:149px;height:100%;margin-left:-74.5px;padding:0;border:0;background:none;cursor:pointer;
+  transform-origin:50% 10px;transform:translateX(calc(var(--o) * 108px)) scale(.7);transition:transform .7s cubic-bezier(.3,.8,.3,1),opacity .5s}
+.prenda svg{display:block;width:149px;height:320px;filter:drop-shadow(0 12px 12px #2a1c0c40)}
+.prenda.activa{z-index:2;transform:scale(1.04)}
+.prenda.lado{opacity:.92}
+.prenda.lejos{opacity:0;pointer-events:none}
 .prenda:focus-visible{outline:2px solid var(--oliva)}
+.prenda.activa svg{transform-origin:50% 10px;animation:mecer 1.4s ease-out}
 @keyframes mecer{25%{rotate:1.8deg}55%{rotate:-1.1deg}80%{rotate:.4deg}}
 .ficha{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:340px;margin:22px auto 0;padding:8px 10px;background:#fffffff2;border:1px solid var(--oro);border-radius:50px}
 .ficha button{width:42px;height:42px;border-radius:50%;border:1px solid var(--oro);background:#fff;color:var(--oliva);font:26px/1 Simonetta,serif;cursor:pointer}
 #color-nombre{font:400 36px/1 Italianno,cursive;letter-spacing:0}
 .ficha small{display:block;font-size:12px;color:var(--oliva)}
-@media(min-width:700px){#percheros{height:430px}.prenda svg{height:410px;width:191px}.prenda.activa{flex-basis:32%}}
-@media(prefers-reduced-motion:reduce){.prenda,.prenda svg{transition:none}.prenda.activa svg{animation:none}}
+@media(min-width:700px){#percheros{height:430px}.prenda{width:191px;margin-left:-95.5px;transform:translateX(calc(var(--o) * 200px)) scale(.76)}.prenda.activa{transform:scale(1.03)}.prenda svg{width:191px;height:410px}.prenda.lejos{opacity:.5}}
+@media(prefers-reduced-motion:reduce){.prenda{transition:none}.prenda.activa svg{animation:none}}

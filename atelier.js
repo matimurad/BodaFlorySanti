@@ -55,12 +55,16 @@ COLORES.forEach(([n, c, s], i) => {
   btn.type = 'button'; btn.className = 'prenda'; btn.setAttribute('aria-label', 'Vestido ' + n);
   btn.innerHTML = vestido(c, s, i);
   btn.onclick = () => { parar(); elegir(i); };
-  btn.onpointerenter = e => { if (e.pointerType === 'mouse') { parar(); elegir(i); } };
   barral.appendChild(btn);
 });
 function elegir(i){
   actual = (i + COLORES.length) % COLORES.length;
-  [...barral.children].forEach((b, k) => { b.classList.toggle('activa', k === actual); b.setAttribute('aria-pressed', k === actual); });
+  const N = COLORES.length;
+  [...barral.children].forEach((b, k) => {
+    const o = ((k - actual + N + N / 2) % N) - N / 2;   // distancia circular al vestido elegido
+    b.style.setProperty('--o', o);
+    b.classList.toggle('activa', o === 0); b.classList.toggle('lado', Math.abs(o) === 1); b.classList.toggle('lejos', Math.abs(o) > 1);
+    b.setAttribute('aria-pressed', o === 0); b.tabIndex = Math.abs(o) > 1 ? -1 : 0; });
   nombre.textContent = COLORES[actual][0];
   num.textContent = String(actual + 1).padStart(2, '0') + ' / ' + String(COLORES.length).padStart(2, '0');
 }
