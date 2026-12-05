@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Flor y Santi · 12.03.27</title>
-<meta property="og:title" content="Flor y Santi · 12.03.27">
+<title>Boda Flor &amp; Santi · 12.03.27</title>
+<meta property="og:title" content="Boda Flor &amp; Santi · 12.03.27">
 <meta property="og:description" content="Nos casamos. Abrí la invitación y confirmá tu asistencia.">
-<meta property="og:image" content="https://matimurad.github.io/florysanti/assets/preview.jpg">
+<meta property="og:image" content="https://matimurad.github.io/BodaFlorySanti/assets/preview.jpg">
 <meta name="theme-color" content="#ffffff">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -43,19 +43,52 @@
     <div><dt>Día</dt><dd>Viernes 12 de marzo de 2027</dd></div>
     <div><dt>Hora</dt><dd data-k="hora">A confirmar</dd></div>
     <div><dt>Lugar</dt><dd><span data-k="lugar">A confirmar</span><br><span data-k="direccion"></span></dd></div>
-    <div id="fila-vestimenta" hidden><dt>Vestimenta</dt><dd data-k="vestimenta"></dd></div>
   </dl>
-  <a class="boton" id="mapa" target="_blank" rel="noopener" hidden>Cómo llegar</a>
+  <div class="plano">
+    <iframe title="Mapa de Golf Club Eventos" loading="lazy" src="https://www.google.com/maps?q=Golf+Club+Eventos,+Camino+de+Cintura+9051,+9+de+Abril&amp;z=15&amp;output=embed"></iframe>
+    <a id="mapa-toque" target="_blank" rel="noopener" aria-label="Abrir el salón en Google Maps"></a>
+  </div>
+  <a class="boton" id="mapa" target="_blank" rel="noopener" hidden>Cómo llegar al salón</a>
+</section>
+
+<section class="vestimenta">
+  <h2>Código de vestimenta</h2>
+  <p class="destacado">Formal elegante, colores de noche</p>
+  <p class="texto">Para inspirarte, elegí tu look dentro de esta paleta.</p>
+  <ul class="paleta">
+    <li><i style="background:#0d0d0b"></i>Negro</li>
+    <li><i style="background:#17223f"></i>Azul noche</li>
+    <li><i style="background:#0f4a3a"></i>Verde esmeralda</li>
+    <li><i style="background:#59622f"></i>Verde oliva</li>
+    <li><i style="background:#5e1524"></i>Bordó</li>
+    <li><i style="background:#4a1f45"></i>Ciruela</li>
+    <li><i style="background:#3d2619"></i>Chocolate</li>
+    <li><i style="background:#3a3c40"></i>Gris grafito</li>
+  </ul>
+  <p class="texto">El blanco, el marfil y el beige quedan reservados para la novia.</p>
 </section>
 
 <figure class="foto"><img src="assets/foto.jpg" alt="Flor y Santi riéndose, acostados sobre una manta" loading="lazy"></figure>
 
 <section class="confirmar" id="confirmar">
   <h2>Confirmá tu asistencia</h2>
-  <p class="texto" id="plazo">Completá los datos de cada persona invitada.</p>
+  <p class="texto" id="plazo">Qué felicidad que seas parte de nuestro momento.</p>
   <form id="form" novalidate>
     <div id="personas"></div>
-    <button type="button" class="secundario" id="agregar">+ Agregar acompañante</button>
+    <div id="extra">
+      <p class="preg">¿Nos acompañás con tu pareja?</p>
+      <div class="opciones">
+        <label class="chip"><input type="radio" name="pareja" value="Sí"><span>Sí</span></label>
+        <label class="chip"><input type="radio" name="pareja" value="No"><span>No</span></label>
+      </div>
+    </div>
+    <div id="pareja"></div>
+    <label>Teléfono o WhatsApp (con código de área)
+      <input type="tel" name="telefono" maxlength="30" autocomplete="tel">
+    </label>
+    <label>Sugerí una canción que no pueda faltar (opcional)
+      <input type="text" name="cancion" maxlength="150">
+    </label>
     <label>Un mensaje para los novios (opcional)
       <textarea name="mensaje" rows="3" maxlength="500"></textarea>
     </label>
@@ -69,8 +102,6 @@
   </div>
 </section>
 
-<footer><p>Flor y Santi</p></footer>
-
 <template id="tpl">
   <fieldset class="persona">
     <legend></legend>
@@ -79,8 +110,8 @@
     </label>
     <p class="preg">¿Vas a asistir?</p>
     <div class="opciones">
-      <label class="chip"><input type="radio" data-c="asiste" value="Sí"><span>Sí, voy</span></label>
-      <label class="chip"><input type="radio" data-c="asiste" value="No"><span>No puedo ir</span></label>
+      <label class="chip"><input type="radio" data-c="asiste" value="Sí"><span>¡Sí, no me lo pierdo!</span></label>
+      <label class="chip"><input type="radio" data-c="asiste" value="No"><span>Los acompaño a la distancia</span></label>
     </div>
     <div class="comida" hidden>
       <p class="preg">Restricciones alimentarias</p>
@@ -95,7 +126,6 @@
         <input type="text" data-c="otra" maxlength="200" placeholder="Si no tenés, dejalo vacío">
       </label>
     </div>
-    <button type="button" class="quitar">Quitar</button>
   </fieldset>
 </template>
 

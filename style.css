@@ -1,84 +1,58 @@
 @font-face{font-family:Italianno;src:url(assets/fonts/italianno-latin-400-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Simonetta;src:url(assets/fonts/simonetta-latin-400-normal.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Simonetta;font-style:italic;src:url(assets/fonts/simonetta-latin-400-italic.woff2) format("woff2");font-display:swap}
-:root{--negro:#0d0d0b;--oro:#c9a45c;--blanco:#fbf9f3;--oliva:#59622f}
+:root{--negro:#0d0d0b;--oro:#c9a45c;--oliva:#59622f}
 *{box-sizing:border-box;margin:0;padding:0;font-synthesis:none}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth}
-body{background:var(--negro);color:var(--blanco);font:400 18px/1.55 Simonetta,serif;letter-spacing:-.025em;text-align:center}
-h1,h2,legend,footer p,.reloj b{font-family:Italianno,cursive;font-weight:400;letter-spacing:0}
-h1{font-size:clamp(84px,24vw,170px);line-height:.85;color:var(--oro)}
-h1 span{display:block;font-size:.55em;color:var(--blanco);line-height:1}
-h2{font-size:clamp(50px,13vw,72px);line-height:1;color:var(--oro);margin-bottom:18px}
-section{padding:72px 24px}
-.portada{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:40px 20px;margin:0;border:1px solid var(--oro);outline:12px solid var(--negro);outline-offset:-1px;box-shadow:inset 0 0 0 7px var(--negro),inset 0 0 0 8px var(--oliva)}
-.sobre{font-size:20px}
-.fecha{font-size:26px;color:var(--oro);border-block:1px solid var(--oliva);padding:8px 22px}
-.boton{display:inline-block;font:inherit;background:var(--oro);color:var(--negro);border:0;border-radius:40px;padding:14px 32px;text-decoration:none;cursor:pointer}
+body{background:#fff;color:var(--negro);font:400 18px/1.55 Simonetta,serif;letter-spacing:-.025em;text-align:center}
+h1,h2,legend,.destacado{font-family:Italianno,cursive;font-weight:400;font-style:normal;letter-spacing:0}
+h1{font-size:clamp(90px,26vw,170px);line-height:.85;color:var(--oliva)}
+h1 span{display:block;font-size:.55em;color:var(--oro);line-height:1}
+h2{font-size:clamp(52px,14vw,74px);line-height:1;color:var(--oliva);margin-bottom:18px}
+section{padding:64px 24px}
+.portada{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:40px 20px;border:1px solid var(--oro);box-shadow:inset 0 0 0 7px #fff,inset 0 0 0 8px var(--oliva)}
+.sobre{font-size:22px}
+.fecha{font-size:28px;border-block:1px solid var(--oro);padding:8px 26px}
+.boton{display:inline-block;font:inherit;background:var(--oliva);color:#fff;border:0;border-radius:40px;padding:13px 30px;text-decoration:none;cursor:pointer}
 .boton:disabled{opacity:.6;cursor:wait}
 .video{padding-inline:20px}
 .marco{position:relative;max-width:420px;margin:auto;padding:8px;border:1px solid var(--oro);border-radius:220px 220px 4px 4px}
 .marco video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:212px 212px 2px 2px}
-#sonido{position:absolute;right:20px;bottom:20px;font:inherit;font-size:15px;background:#0d0d0bcc;color:var(--blanco);border:1px solid var(--oro);border-radius:30px;padding:7px 16px;cursor:pointer}
-.oliva{background:var(--oliva)}
-.oliva h2{color:var(--blanco)}
+#sonido{position:absolute;right:20px;bottom:20px;font:inherit;font-size:15px;background:#fffffde6;color:var(--negro);border:1px solid var(--oro);border-radius:30px;padding:7px 16px;cursor:pointer}
+.cuenta{border-block:1px solid var(--oro);margin-inline:24px;padding-inline:0}
 .reloj{display:flex;justify-content:center;gap:14px}
-.reloj div{width:100px;border:1px solid var(--oro);border-radius:60px;padding:16px 0}
-.reloj b{display:block;font-size:56px;line-height:1}
-.datos,.confirmar{background:var(--blanco);color:var(--negro)}
-.datos h2,.confirmar h2{color:var(--oliva)}
-.texto{max-width:420px;margin:0 auto 30px}
-dl{max-width:420px;margin:0 auto 30px}
+.reloj div{width:96px;border:1px solid var(--oro);border-radius:60px;padding:14px 0}
+.reloj b{display:block;font:400 56px/1 Italianno,cursive}
+.reloj small{font-size:15px;color:var(--oliva)}
+.texto{max-width:420px;margin:0 auto 28px}
+dl{max-width:420px;margin:0 auto 28px}
 dl div{padding:16px 0;border-top:1px solid var(--oro)}
-dt{color:var(--oliva);font-style:italic}
-dd{font-size:21px}
+dt{color:var(--oliva);font:400 38px/1.1 Italianno,cursive;letter-spacing:0}
+dd{font-size:20px}
+.plano{position:relative;max-width:420px;height:260px;margin:0 auto 24px;border:1px solid var(--oro);border-radius:14px;overflow:hidden}
+.plano iframe{width:100%;height:100%;border:0}
+.plano a{position:absolute;inset:0}
+.vestimenta{border-top:1px solid var(--oro);margin-inline:24px;padding-inline:0}
+.destacado{font-size:40px;line-height:1.1;margin-bottom:12px}
+.paleta{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:18px 8px;max-width:420px;margin:0 auto 28px;font-size:14px;line-height:1.2}
+.paleta i{display:block;width:62px;height:62px;border-radius:50%;margin:0 auto 8px;box-shadow:0 0 0 3px #fff,0 0 0 4px var(--oro)}
 .foto img{display:block;width:100%;max-width:640px;margin:auto}
+.confirmar{padding-bottom:90px}
 form{max-width:480px;margin:auto;text-align:left;display:grid;gap:20px}
+#personas,#pareja,#extra{display:grid;gap:14px}
+#pareja:empty{display:none}
 .persona{border:1px solid var(--oro);border-radius:14px;padding:8px 18px 18px;display:grid;gap:14px;min-width:0}
 .comida{display:grid;gap:14px}
-legend{font-size:36px;color:var(--oliva);padding:0 10px}
+legend{font-size:38px;color:var(--oliva);padding:0 10px}
 label{display:block}
-input[type=text],textarea{display:block;width:100%;margin-top:6px;font:inherit;background:#fff;color:var(--negro);border:1px solid #bdb59f;border-radius:8px;padding:11px 12px}
+input[type=text],input[type=tel],textarea{display:block;width:100%;margin-top:6px;font:inherit;background:#fff;color:var(--negro);border:1px solid #bdb59f;border-radius:8px;padding:11px 12px}
 .opciones{display:flex;flex-wrap:wrap;gap:8px}
 .chip{position:relative}
 .chip input{position:absolute;opacity:0}
 .chip span{display:block;border:1px solid var(--oliva);border-radius:30px;padding:8px 16px;cursor:pointer}
-.chip input:checked+span{background:var(--oliva);color:var(--blanco)}
+.chip input:checked+span{background:var(--oliva);color:#fff}
 .chip input:focus-visible+span{outline:3px solid var(--oro)}
-.secundario,.quitar{font:inherit;background:none;cursor:pointer;color:var(--oliva)}
-.secundario{border:1px dashed var(--oliva);border-radius:30px;padding:12px}
-.quitar{border:0;justify-self:end;text-decoration:underline;font-size:15px}
-form>.boton{justify-self:center;background:var(--negro);color:var(--oro)}
+form>.boton{justify-self:center}
 #aviso{color:#9b2c1f;text-align:center}
 #aviso:empty{display:none}
 .trampa{position:absolute!important;left:-9999px}
-footer{padding:48px 20px}
-footer p{font-size:58px;color:var(--oro)}
-
-/* ===== Fondo blanco, detalles verde oliva, negro y dorado ===== */
-:root{--blanco:#fff;--tinta:#0d0d0b}
-body,.datos,.confirmar,.oliva{background:#fff;color:var(--tinta)}
-h1,h2,.oliva h2{color:var(--oliva)}
-h1 span{color:var(--oro)}
-.portada{border-color:var(--oro);outline-color:#fff;box-shadow:inset 0 0 0 7px #fff,inset 0 0 0 8px var(--oliva)}
-.sobre,.fecha,dt,dd,.texto,.preg,.boton,.reloj small{font-family:Italianno,cursive;letter-spacing:0}
-.sobre{font-size:44px;line-height:1}
-.fecha{font-size:58px;line-height:1;color:var(--tinta);border-color:var(--oro);padding:10px 30px}
-.texto{font-size:32px;line-height:1.15}
-dt{font-style:normal;font-size:36px;line-height:1.1;color:var(--oro)}
-dd{font-size:36px;line-height:1.15}
-.preg{font-size:32px;line-height:1}
-.boton,form>.boton{font-size:32px;line-height:1.2;background:var(--oliva);color:#fff;padding:10px 34px}
-.cuenta{border-block:1px solid var(--oro);margin-inline:24px}
-.reloj b{color:var(--tinta)}
-.reloj small{display:block;font-size:30px;color:var(--oliva)}
-#sonido{background:#fffffde6;color:var(--tinta)}
-footer{border-top:1px solid var(--oliva);margin-inline:24px}
-footer p{color:var(--tinta)}
-
-/* ===== Toda la invitación con la letra del video (Italianno) ===== */
-body,body *,input,textarea,button,input::placeholder{font-family:Italianno,cursive!important;letter-spacing:0!important}
-label,.chip span{font-size:31px;line-height:1.15}
-input[type=text],textarea,.secundario{font-size:31px;line-height:1.2}
-.quitar,#sonido{font-size:27px}
-#aviso{font-size:30px}
