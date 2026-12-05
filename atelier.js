@@ -49,33 +49,40 @@ function vestido(c, s, i){
 }
 
 const barral = document.querySelector('#percheros'), nombre = document.querySelector('#color-nombre'), num = document.querySelector('#color-num');
-let actual = 0, auto;
+let actual = 0;
 COLORES.forEach(([n, c, s], i) => {
   const btn = document.createElement('button');
   btn.type = 'button'; btn.className = 'prenda'; btn.setAttribute('aria-label', 'Vestido ' + n);
   btn.innerHTML = vestido(c, s, i);
-  btn.onclick = () => { parar(); elegir(i); };
+  btn.onclick = e => { if (!e.detail) elegir(i); };   // teclado
+  btn.onfocus = () => { if (btn.matches(':focus-visible')) elegir(i); };
   barral.appendChild(btn);
 });
 function elegir(i){
   actual = (i + COLORES.length) % COLORES.length;
-  const N = COLORES.length;
-  [...barral.children].forEach((b, k) => {
-    const o = ((k - actual + N + N / 2) % N) - N / 2;   // distancia circular al vestido elegido
-    b.style.setProperty('--o', o);
-    b.classList.toggle('activa', o === 0); b.classList.toggle('lado', Math.abs(o) === 1); b.classList.toggle('lejos', Math.abs(o) > 1);
-    b.setAttribute('aria-pressed', o === 0); b.tabIndex = Math.abs(o) > 1 ? -1 : 0; });
+  ubicar();
   nombre.textContent = COLORES[actual][0];
   num.textContent = String(actual + 1).padStart(2, '0') + ' / ' + String(COLORES.length).padStart(2, '0');
 }
-function parar(){ clearInterval(auto); auto = null; }
-document.querySelector('#antes').onclick = () => { parar(); elegir(actual - 1); };
-document.querySelector('#despues').onclick = () => { parar(); elegir(actual + 1); };
-// deslizar con el dedo
-let x0 = null;
-barral.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
-barral.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) { parar(); elegir(actual + (d < 0 ? 1 : -1)); } }, { passive: true });
+function ubicar(){
+  const N = COLORES.length, W = barral.clientWidth, A = Math.min(200, W * .36), M = 28, g = (W - 2 * M - A) / (N - 1);
+  [...barral.children].forEach((b, k) => {
+    const x = M + (k < actual ? g * (k + .5) : k > actual ? g * (k - .5) + A : g * actual + A / 2);
+    b.style.setProperty('--x', x + 'px');
+    b.style.zIndex = k === actual ? N + 1 : k < actual ? k + 1 : N - k;
+    b.classList.toggle('activa', k === actual); b.setAttribute('aria-pressed', k === actual);
+  });
+}
+addEventListener('resize', ubicar);
+document.querySelector('#antes').onclick = () => { elegir(actual - 1); };
+document.querySelector('#despues').onclick = () => { elegir(actual + 1); };
+// el vestido se muestra donde pasa el cursor o el dedo
+function seguir(x){
+  const r = barral.getBoundingClientRect(), i = Math.max(0, Math.min(COLORES.length - 1, Math.floor((x - r.left) / r.width * COLORES.length)));
+  if (i !== actual) elegir(i);
+}
+barral.addEventListener('pointermove', e => seguir(e.clientX));
+barral.addEventListener('pointerdown', e => seguir(e.clientX));
+barral.addEventListener('touchmove', e => seguir(e.touches[0].clientX), { passive: true });
 elegir(0);
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
-  new IntersectionObserver(([e]) => { if (e.isIntersecting && auto === undefined) auto = setInterval(() => elegir(actual + 1), 2600); }, { threshold: .5 }).observe(barral);
 })();
