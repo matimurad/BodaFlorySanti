@@ -158,3 +158,6 @@ body{background:#fff}
 /* Cada oración de la frase en un solo renglón */
 .datos .frase{font-size:clamp(25px,8.4vw,48px);line-height:1.3}
 .datos .frase span{display:block;white-space:nowrap}
+/* Flor & Santi en un solo renglón */
+.portada h1{font-size:clamp(64px,23vw,170px);line-height:1;white-space:nowrap}
+.portada h1 span{display:inline;font-size:.72em;line-height:1}
