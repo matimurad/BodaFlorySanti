@@ -9,16 +9,30 @@
 <meta property="og:description" content="Nos casamos. Abrí la invitación y confirmá tu asistencia.">
 <meta property="og:image" content="https://matimurad.github.io/BodaFlorySanti/assets/preview.jpg">
 <meta name="theme-color" content="#ffffff">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 
 <header class="portada">
+  <svg class="rama a" viewBox="0 0 120 260" aria-hidden="true"><path d="M14 258C40 190 38 100 96 6" fill="none" stroke="#6b7536" stroke-width="2"/><ellipse cx="14" cy="214" rx="7" ry="21" transform="rotate(-34 14 214)" fill="#59622f"/><ellipse cx="52" cy="208" rx="7" ry="21" transform="rotate(48 52 208)" fill="#7a8446"/><ellipse cx="18" cy="170" rx="7" ry="21" transform="rotate(-30 18 170)" fill="#8a935a"/><ellipse cx="56" cy="158" rx="7" ry="21" transform="rotate(50 56 158)" fill="#59622f"/><ellipse cx="30" cy="126" rx="7" ry="21" transform="rotate(-22 30 126)" fill="#59622f"/><ellipse cx="66" cy="112" rx="7" ry="21" transform="rotate(55 66 112)" fill="#8a935a"/><ellipse cx="46" cy="80" rx="7" ry="21" transform="rotate(-14 46 80)" fill="#7a8446"/><ellipse cx="84" cy="68" rx="7" ry="21" transform="rotate(58 84 68)" fill="#59622f"/><ellipse cx="70" cy="40" rx="7" ry="21" transform="rotate(-4 70 40)" fill="#8a935a"/><ellipse cx="98" cy="14" rx="7" ry="21" transform="rotate(40 98 14)" fill="#7a8446"/><circle cx="40" cy="190" r="4" fill="#b8903f"/><circle cx="26" cy="146" r="4" fill="#b8903f"/><circle cx="58" cy="134" r="4" fill="#b8903f"/><circle cx="50" cy="102" r="4" fill="#b8903f"/><circle cx="76" cy="88" r="4" fill="#b8903f"/><circle cx="88" cy="40" r="4" fill="#b8903f"/></svg>
+  <svg class="rama b" viewBox="0 0 120 260" aria-hidden="true"><path d="M14 258C40 190 38 100 96 6" fill="none" stroke="#6b7536" stroke-width="2"/><ellipse cx="14" cy="214" rx="7" ry="21" transform="rotate(-34 14 214)" fill="#59622f"/><ellipse cx="52" cy="208" rx="7" ry="21" transform="rotate(48 52 208)" fill="#7a8446"/><ellipse cx="18" cy="170" rx="7" ry="21" transform="rotate(-30 18 170)" fill="#8a935a"/><ellipse cx="56" cy="158" rx="7" ry="21" transform="rotate(50 56 158)" fill="#59622f"/><ellipse cx="30" cy="126" rx="7" ry="21" transform="rotate(-22 30 126)" fill="#59622f"/><ellipse cx="66" cy="112" rx="7" ry="21" transform="rotate(55 66 112)" fill="#8a935a"/><ellipse cx="46" cy="80" rx="7" ry="21" transform="rotate(-14 46 80)" fill="#7a8446"/><ellipse cx="84" cy="68" rx="7" ry="21" transform="rotate(58 84 68)" fill="#59622f"/><ellipse cx="70" cy="40" rx="7" ry="21" transform="rotate(-4 70 40)" fill="#8a935a"/><ellipse cx="98" cy="14" rx="7" ry="21" transform="rotate(40 98 14)" fill="#7a8446"/><circle cx="40" cy="190" r="4" fill="#b8903f"/><circle cx="26" cy="146" r="4" fill="#b8903f"/><circle cx="58" cy="134" r="4" fill="#b8903f"/><circle cx="50" cy="102" r="4" fill="#b8903f"/><circle cx="76" cy="88" r="4" fill="#b8903f"/><circle cx="88" cy="40" r="4" fill="#b8903f"/></svg>
   <p class="sobre">Nos casamos</p>
-  <h1>Flor <span>y</span> Santi</h1>
+  <h1>Flor <span>&amp;</span> Santi</h1>
   <p class="fecha">12.03.27</p>
+  <button type="button" id="champagne" aria-label="Descorchar el champagne">
+    <svg viewBox="0 0 90 220" aria-hidden="true">
+      <defs><linearGradient id="vidrio" x1="0" x2="1"><stop offset="0" stop-color="#18210c"/><stop offset=".35" stop-color="#6b7a36"/><stop offset=".55" stop-color="#34421a"/><stop offset="1" stop-color="#10160a"/></linearGradient>
+      <linearGradient id="dorado" x1="0" x2="1"><stop offset="0" stop-color="#8a6a28"/><stop offset=".4" stop-color="#f6e3a6"/><stop offset="1" stop-color="#8a6a28"/></linearGradient></defs>
+      <path d="M36 30h18v38c0 16 20 24 20 52v86q0 10-10 10H26q-10 0-10-10v-86c0-28 20-36 20-52Z" fill="url(#vidrio)"/>
+      <path d="M36 30h18v32H36Z" fill="url(#dorado)"/>
+      <rect x="16" y="132" width="58" height="48" fill="url(#dorado)"/>
+      <text x="45" y="164" text-anchor="middle" font-family="Italianno" font-size="25" fill="#0d0d0b">F &amp; S</text>
+      <g id="corcho"><path d="M36 14q9-7 18 0l-2 17H38Z" fill="#c69a68" stroke="#8d6a42"/></g>
+    </svg>
+  </button>
   <a class="boton" href="#confirmar">Confirmar asistencia</a>
 </header>
+<canvas id="fiesta" aria-hidden="true"></canvas>
 
 <section class="video">
   <div class="marco">
@@ -33,15 +47,16 @@
     <div><b id="d">0</b><small>días</small></div>
     <div><b id="h">0</b><small>horas</small></div>
     <div><b id="m">0</b><small>minutos</small></div>
+    <div><b id="s">0</b><small>segundos</small></div>
   </div>
 </section>
 
 <section class="datos">
   <h2>La celebración</h2>
-  <p class="texto">Queremos compartir este día con las personas que más queremos.</p>
+  <p class="texto">Juntos elegimos caminar la vida. Hoy celebramos ese amor con ustedes.</p>
   <dl>
     <div><dt>Día</dt><dd>Viernes 12 de marzo de 2027</dd></div>
-    <div><dt>Hora</dt><dd data-k="hora">A confirmar</dd></div>
+    <div><dt>Hora</dt><dd data-k="hora">22:00 hs</dd></div>
     <div><dt>Lugar</dt><dd><span data-k="lugar">A confirmar</span><br><span data-k="direccion"></span></dd></div>
   </dl>
   <div class="plano">
@@ -54,7 +69,8 @@
 <section class="vestimenta">
   <h2>Código de vestimenta</h2>
   <p class="destacado">Formal elegante, colores de noche</p>
-  <p class="texto">Pasá el cursor o el dedo por los vestidos para ver cada color.</p>
+  <h3>Ellas</h3>
+  <p class="texto">Se sugiere vestido largo en esta paleta de colores. Pasá el cursor o el dedo por el perchero.</p>
   <div class="atelier">
     <div class="barral"><div id="percheros"></div></div>
     <div class="ficha">
@@ -63,32 +79,62 @@
       <button type="button" id="despues" aria-label="Color siguiente">›</button>
     </div>
   </div>
-  <p class="texto">Para ellos, traje oscuro. El blanco, el marfil y el beige quedan reservados para la novia.</p>
+  <h3>Ellos</h3>
+  <p class="texto">Traje en tonos negro, gris o marrón.</p>
+  <ul class="trajes"><li><svg viewBox="0 0 120 190" aria-hidden="true">
+      <path d="M60 22V14c0-5 8-5 7-10-1-6-12-5-12 2" fill="none" stroke="#b08d4a" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M40 30 60 22l20 8 24 14q8 5 9 16l5 112-17 3-6-84 2 87q-37 8-74 0l2-87-6 84-17-3 5-112q1-11 9-16Z" fill="#161616"/>
+      <path d="M44 29 60 108 76 29 60 24Z" fill="#fbf9f3"/>
+      <path d="M44 29 32 62l10 5-5 7 23 36Zm32 0 12 33-10 5 5 7-23 36Z" fill="#161616" stroke="#fff" stroke-opacity=".28"/>
+      <path d="m56 36 4-4 4 4-2 5 5 40-7 12-7-12 5-40Z" fill="#111"/>
+      <path d="M31 80 29 175M89 80l2 95" stroke="#000" stroke-opacity=".35" stroke-width="2" fill="none"/>
+      <circle cx="60" cy="122" r="2.6" fill="#c9a45c"/><circle cx="60" cy="140" r="2.6" fill="#c9a45c"/>
+    </svg>Negro</li><li><svg viewBox="0 0 120 190" aria-hidden="true">
+      <path d="M60 22V14c0-5 8-5 7-10-1-6-12-5-12 2" fill="none" stroke="#b08d4a" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M40 30 60 22l20 8 24 14q8 5 9 16l5 112-17 3-6-84 2 87q-37 8-74 0l2-87-6 84-17-3 5-112q1-11 9-16Z" fill="#55585e"/>
+      <path d="M44 29 60 108 76 29 60 24Z" fill="#fbf9f3"/>
+      <path d="M44 29 32 62l10 5-5 7 23 36Zm32 0 12 33-10 5 5 7-23 36Z" fill="#55585e" stroke="#fff" stroke-opacity=".28"/>
+      <path d="m56 36 4-4 4 4-2 5 5 40-7 12-7-12 5-40Z" fill="#111"/>
+      <path d="M31 80 29 175M89 80l2 95" stroke="#000" stroke-opacity=".35" stroke-width="2" fill="none"/>
+      <circle cx="60" cy="122" r="2.6" fill="#c9a45c"/><circle cx="60" cy="140" r="2.6" fill="#c9a45c"/>
+    </svg>Gris</li><li><svg viewBox="0 0 120 190" aria-hidden="true">
+      <path d="M60 22V14c0-5 8-5 7-10-1-6-12-5-12 2" fill="none" stroke="#b08d4a" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M40 30 60 22l20 8 24 14q8 5 9 16l5 112-17 3-6-84 2 87q-37 8-74 0l2-87-6 84-17-3 5-112q1-11 9-16Z" fill="#4d3223"/>
+      <path d="M44 29 60 108 76 29 60 24Z" fill="#fbf9f3"/>
+      <path d="M44 29 32 62l10 5-5 7 23 36Zm32 0 12 33-10 5 5 7-23 36Z" fill="#4d3223" stroke="#fff" stroke-opacity=".28"/>
+      <path d="m56 36 4-4 4 4-2 5 5 40-7 12-7-12 5-40Z" fill="#111"/>
+      <path d="M31 80 29 175M89 80l2 95" stroke="#000" stroke-opacity=".35" stroke-width="2" fill="none"/>
+      <circle cx="60" cy="122" r="2.6" fill="#c9a45c"/><circle cx="60" cy="140" r="2.6" fill="#c9a45c"/>
+    </svg>Marrón</li></ul>
+  <p class="regla">No se aceptan zapatillas ni remeras.</p>
+  <div class="novia">
+    <svg viewBox="0 0 200 270" aria-hidden="true">
+      <path d="M100 30v-9c0-6 10-6 9-12-1-7-15-6-15 2" fill="none" stroke="#e3c987" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M62 52q12-14 38-23 26 9 38 23l-6 3q-14-10-32-16-18 6-32 16Z" fill="#8a5a36"/>
+      <path d="M74 56 80 70M126 56l-6 14" stroke="#fff" stroke-width="2"/>
+      <path d="M77 70q12 11 23 0 11 11 23 0l-5 44-3 14c20 34 42 80 62 126q-38 14-77 6-39 8-77-6c20-46 42-92 62-126l-3-14Z" fill="#fffdf9"/>
+      <path d="M92 134C84 180 66 220 46 258M100 134v128M108 134c8 46 26 86 46 124M96 134c-4 52-12 90-22 126M104 134c4 52 12 90 22 126" stroke="#d9d0bd" stroke-width="1.6" fill="none"/>
+      <path d="M82 128q18 7 36 0" stroke="#c9a45c" stroke-width="3.5" fill="none"/>
+    </svg>
+    <p class="destacado">El blanco es de la novia</p>
+    <p>El blanco, el marfil y el beige quedan reservados para ella.</p>
+  </div>
 </section>
 
-<figure class="foto"><img src="assets/foto.jpg" alt="Flor y Santi riéndose, acostados sobre una manta" loading="lazy"></figure>
+<figure class="foto"><img src="assets/foto.jpg" alt="Flor &amp; Santi riéndose, acostados sobre una manta" loading="lazy"></figure>
 
 <section class="confirmar" id="confirmar">
   <h2>Confirmá tu asistencia</h2>
   <p class="texto" id="plazo">Qué felicidad que seas parte de nuestro momento.</p>
   <form id="form" novalidate>
+    <p id="cupo" hidden></p>
     <div id="personas"></div>
-    <div id="extra">
-      <p class="preg">¿Nos acompañás con tu pareja?</p>
-      <div class="opciones">
-        <label class="chip"><input type="radio" name="pareja" value="Sí"><span>Sí</span></label>
-        <label class="chip"><input type="radio" name="pareja" value="No"><span>No</span></label>
-      </div>
-    </div>
-    <div id="pareja"></div>
+    <button type="button" id="agregar" hidden>+ Agregar integrante de la familia</button>
     <label>Teléfono o WhatsApp (con código de área)
       <input type="tel" name="telefono" maxlength="30" autocomplete="tel">
     </label>
-    <label>Sugerí una canción que no pueda faltar (opcional)
+    <label>Canción o banda sugerida
       <input type="text" name="cancion" maxlength="150">
-    </label>
-    <label>Un mensaje para los novios (opcional)
-      <textarea name="mensaje" rows="3" maxlength="500"></textarea>
     </label>
     <input type="text" name="web" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
     <p id="aviso" role="alert"></p>
@@ -112,7 +158,7 @@
       <label class="chip"><input type="radio" data-c="asiste" value="No"><span>Los acompaño a la distancia</span></label>
     </div>
     <div class="comida" hidden>
-      <p class="preg">Restricciones alimentarias</p>
+      <p class="preg">¿Tenés alguna intolerancia o alimentación especial?</p>
       <div class="opciones">
         <label class="chip"><input type="checkbox" value="Vegetariana"><span>Vegetariana</span></label>
         <label class="chip"><input type="checkbox" value="Vegana"><span>Vegana</span></label>
@@ -120,15 +166,17 @@
         <label class="chip"><input type="checkbox" value="Sin lactosa"><span>Sin lactosa</span></label>
         <label class="chip"><input type="checkbox" value="Diabetes"><span>Diabetes</span></label>
       </div>
-      <label>Otra restricción o alergia
+      <label>Otra intolerancia, alergia o especificación
         <input type="text" data-c="otra" maxlength="200" placeholder="Si no tenés, dejalo vacío">
       </label>
     </div>
+    <button type="button" class="quitar" hidden>Quitar</button>
   </fieldset>
 </template>
 
-<script src="config.js?v=6"></script>
-<script src="app.js?v=6"></script>
-<script src="atelier.js?v=6"></script>
+<script src="config.js?v=7"></script>
+<script src="app.js?v=7"></script>
+<script src="atelier.js?v=7"></script>
+<script src="fiesta.js?v=7"></script>
 </body>
 </html>
