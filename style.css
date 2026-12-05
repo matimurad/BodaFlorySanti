@@ -121,7 +121,32 @@ h3{font:400 54px/1 Italianno,cursive;color:#9d7625;margin:26px 0 6px}
 #agregar{font:inherit;background:none;color:var(--oliva);border:1px dashed var(--oliva);border-radius:30px;padding:12px;cursor:pointer}
 .quitar{font:inherit;font-size:15px;background:none;border:0;color:var(--oliva);text-decoration:underline;justify-self:end;cursor:pointer}
 
-/* ===== Papel crema con textura suave ===== */
-:root{--papel:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .34 0 0 0 0 .18 0 0 0 .75 -.22'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E")}
-body{background:var(--papel),#faf6ea}
-.reloj div,.persona{background:#fffdf7cc}
+/* ===== Interior blanco, portada y reloj en negro de noche ===== */
+body{background:#fff}
+:root{--estrellas:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='e'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .9 0 0 0 0 .74 0 0 0 0 .38 14 0 0 0 -10.1'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23e)'/%3E%3C/svg%3E"),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .8 0 0 0 0 .75 0 0 0 0 .6 0 0 0 .35 -.12'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E")}
+.portada{color:#fbf7ec;border-color:#c9a45c;background:var(--estrellas),radial-gradient(ellipse at 50% 40%,#2b2a1c 0,#14140f 45%,#080807 100%);
+  box-shadow:inset 0 0 0 7px #0b0b09,inset 0 0 0 9px #59622f,inset 0 0 0 13px #0b0b09,inset 0 0 0 14px #c9a45c}
+.portada h1{color:#fbf7ec;text-shadow:0 3px 18px #c9a45c66}
+.portada h1 span{color:#d9b665}
+.portada .sobre,.portada .fecha{color:#fbf7ec}
+.portada .fecha{border-color:#c9a45c}
+.portada .boton{background:#c9a45c;color:#0d0d0b;box-shadow:0 8px 24px #c9a45c40}
+.portada .rama{width:min(21vw,112px)}
+.rama.a{left:14px;bottom:14px}
+.rama.b{right:14px;top:14px}
+#champagne svg{filter:drop-shadow(0 0 10px #c9a45c80)}
+.cuenta{background:var(--estrellas),#0b0b09;margin-inline:0;padding-inline:12px;border-color:#c9a45c}
+.cuenta h2{color:#d9b665}
+.cuenta .reloj div{background:#0b0b09;color:#fbf7ec;border-color:#c9a45c}
+.cuenta .reloj small{color:#d9b665}
+.frase{text-wrap:balance;font:400 clamp(36px,9.6vw,50px)/1.12 Italianno,cursive;letter-spacing:0;max-width:460px;margin:0 auto 32px}
+.frase span{display:block;text-wrap:balance;margin-bottom:6px}
+
+/* ===== Pollera en movimiento ===== */
+.novia svg{width:180px;overflow:visible}
+.pollera{transform-origin:100px 128px;animation:vuelo 3.2s ease-in-out infinite alternate}
+.pliegues{transform-origin:100px 128px;animation:pliegue 1.6s ease-in-out infinite alternate}
+@keyframes vuelo{from{transform:skewX(-7deg) scaleX(.96)}to{transform:skewX(7deg) scaleX(1.06)}}
+@keyframes pliegue{from{transform:skewX(-2.5deg)}to{transform:skewX(2.5deg)}}
+@media(prefers-reduced-motion:reduce){.pollera,.pliegues{animation:none}}

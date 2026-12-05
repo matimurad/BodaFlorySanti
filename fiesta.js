@@ -2,7 +2,7 @@
 (function(){
 const lienzo = document.querySelector('#fiesta'), ctx = lienzo.getContext('2d'), botella = document.querySelector('#champagne');
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-const COL = ['#c9a45c','#e9d18f','#59622f','#8a935a','#0d0d0b','#b8903f'];
+const COL = ['#c9a45c','#e9d18f','#59622f','#8a935a','#fbf7ec','#b8903f'];
 let P = [], cuadro = null, antes = 0;
 function medir(){ const d = devicePixelRatio || 1; lienzo.width = innerWidth * d; lienzo.height = innerHeight * d; ctx.setTransform(d, 0, 0, d, 0, 0); }
 medir(); addEventListener('resize', medir);
