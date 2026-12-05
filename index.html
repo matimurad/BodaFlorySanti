@@ -54,18 +54,16 @@
 <section class="vestimenta">
   <h2>Código de vestimenta</h2>
   <p class="destacado">Formal elegante, colores de noche</p>
-  <p class="texto">Para inspirarte, elegí tu look dentro de esta paleta.</p>
-  <ul class="paleta">
-    <li><i style="background:#0d0d0b"></i>Negro</li>
-    <li><i style="background:#17223f"></i>Azul noche</li>
-    <li><i style="background:#0f4a3a"></i>Verde esmeralda</li>
-    <li><i style="background:#59622f"></i>Verde oliva</li>
-    <li><i style="background:#5e1524"></i>Bordó</li>
-    <li><i style="background:#4a1f45"></i>Ciruela</li>
-    <li><i style="background:#3d2619"></i>Chocolate</li>
-    <li><i style="background:#3a3c40"></i>Gris grafito</li>
-  </ul>
-  <p class="texto">El blanco, el marfil y el beige quedan reservados para la novia.</p>
+  <p class="texto">Recorré el atelier y tocá cada vestido para ver el color.</p>
+  <div class="atelier">
+    <div class="barral"><div id="percheros"></div></div>
+    <div class="ficha">
+      <button type="button" id="antes" aria-label="Color anterior">‹</button>
+      <div aria-live="polite"><p id="color-nombre"></p><small id="color-num"></small></div>
+      <button type="button" id="despues" aria-label="Color siguiente">›</button>
+    </div>
+  </div>
+  <p class="texto">Para ellos, traje oscuro. El blanco, el marfil y el beige quedan reservados para la novia.</p>
 </section>
 
 <figure class="foto"><img src="assets/foto.jpg" alt="Flor y Santi riéndose, acostados sobre una manta" loading="lazy"></figure>
@@ -131,5 +129,6 @@
 
 <script src="config.js"></script>
 <script src="app.js"></script>
+<script src="atelier.js"></script>
 </body>
 </html>
