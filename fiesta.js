@@ -1,7 +1,7 @@
 // Descorche de champagne y papelitos
 (function(){
 const lienzo = document.querySelector('#fiesta'), ctx = lienzo.getContext('2d'), botella = document.querySelector('#champagne');
-if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const COL = ['#c9a45c','#e9d18f','#59622f','#8a935a','#fbf7ec','#b8903f'];
 let P = [], cuadro = null, antes = 0;
 function medir(){ const d = devicePixelRatio || 1; lienzo.width = innerWidth * d; lienzo.height = innerHeight * d; ctx.setTransform(d, 0, 0, d, 0, 0); }
@@ -42,5 +42,11 @@ function descorchar(){
   setTimeout(() => { botella.classList.remove('abierta'); ocupado = false; }, 4200);
 }
 botella.onclick = descorchar;
-(document.fonts ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(descorchar, 500));
+// Explota solo: al abrir, al volver a la página y cada tanto mientras se ve la portada
+let aLaVista = true, ultimo = -1e9;
+function solo(){ if (document.hidden || !aLaVista || performance.now() - ultimo < 5000) return; ultimo = performance.now(); descorchar(); }
+new IntersectionObserver(e => { const antesVista = aLaVista; aLaVista = e[0].intersectionRatio > .5; if (aLaVista && !antesVista) solo(); }, { threshold: [0, .5, .6] }).observe(botella);
+setTimeout(() => { solo(); if (!quieto) setInterval(solo, 8000); }, 900);
+document.addEventListener('visibilitychange', () => setTimeout(solo, 500));
+addEventListener('pageshow', e => { if (e.persisted) setTimeout(solo, 500); });
 })();

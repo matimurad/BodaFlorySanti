@@ -150,3 +150,8 @@ body{background:#fff}
 @keyframes vuelo{from{transform:skewX(-7deg) scaleX(.96)}to{transform:skewX(7deg) scaleX(1.06)}}
 @keyframes pliegue{from{transform:skewX(-2.5deg)}to{transform:skewX(2.5deg)}}
 @media(prefers-reduced-motion:reduce){.pollera,.pliegues{animation:none}}
+
+/* Negro absoluto y ramas chicas */
+.portada,.cuenta,.cuenta .reloj div{background:#000}
+.portada .rama{width:min(13vw,68px)}
+.portada{box-shadow:inset 0 0 0 7px #000,inset 0 0 0 9px #59622f,inset 0 0 0 13px #000,inset 0 0 0 14px #c9a45c}
