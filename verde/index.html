@@ -22,19 +22,18 @@
 .apertura .may{font:400 calc(var(--u)*5)/1.2 Simonetta,serif;margin-top:4px}
 .caja{position:relative;width:calc(var(--u)*94);aspect-ratio:1200/760;margin-top:calc(var(--u)*36);perspective:1100px;transition:transform 1.4s 1s ease}
 .caja>img,.solapa,.solapa>img{position:absolute;inset:0;width:100%;height:100%}
-.caja .ramo{width:31%;height:auto;inset:auto 3% 82% auto;rotate:16deg;transition:translate .55s ease-in-out}
+.caja .ramo{width:31%;height:auto;inset:auto 3% 82% auto;rotate:16deg;transition:opacity .25s ease-out}
 .caja img{pointer-events:none}
 .solapa{transform-origin:50% 5.3%;transition:transform 1.15s cubic-bezier(.5,.05,.4,1)}
 .lacre{position:absolute;left:50%;top:60%;translate:-50% -50%;width:19%;border:0;background:none;cursor:pointer;transition:opacity .35s,transform .5s}
 .lacre img{width:100%;filter:drop-shadow(0 2px 3px #2226)}
-/* la ramita baja al bolsillo mientras la solapa la tapa; al pasar los 90° la solapa queda detrás */
-.caja .frente{z-index:2}.caja .ramo{z-index:1}.solapa{z-index:3}.lacre{z-index:4}
-.abre .ramo{translate:0 30%}
-.abre .solapa{transform:rotateX(176deg);z-index:0;transition:transform 1.15s cubic-bezier(.5,.05,.4,1),z-index 0s .53s}.abre .lacre{opacity:0;transform:scale(1.18)}
+/* la ramita se va antes de que la solapa se levante */
+.abre .ramo{opacity:0}
+.abre .solapa{transform:rotateX(176deg);transition-delay:.12s}.abre .lacre{opacity:0;transform:scale(1.18)}
 </style>
 <div class="apertura" id="apertura">
   <p class="cur">Flor <b>&amp;</b> Santi</p><p class="may">¡Nos casamos!</p>
-  <div class="caja"><img src="assets/sobre_int.webp" alt=""><img class="ramo" src="assets/ramo.webp" alt=""><img class="frente" src="assets/sobre_fr.webp" alt=""><div class="solapa"><img src="assets/sobre_so.webp" alt=""></div>
+  <div class="caja"><img src="assets/sobre_int.webp" alt=""><img class="ramo" src="assets/ramo.webp" alt=""><img src="assets/sobre_fr.webp" alt=""><div class="solapa"><img src="assets/sobre_so.webp" alt=""></div>
     <button type="button" class="lacre" id="lacre" aria-label="Abrir la invitación de Flor y Santi"><img src="assets/sello.webp" alt=""></button></div>
 </div>
 <main class="hoja">
