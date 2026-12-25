@@ -1,0 +1,71 @@
+{
+// ===== DATOS PARA COMPLETAR =====
+const BODA = {
+  planilla: '',        // dirección de la planilla donde llegan las respuestas
+  vistaPrevia: true    // pasar a false al publicar para los invitados
+};
+const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
+
+// Cuenta regresiva: se actualiza sola, segundo a segundo, hasta la ceremonia
+const inicio = new Date('2027-03-12T20:00:00-03:00');
+const reloj = () => {
+  const s = Math.max(0, Math.floor((inicio - Date.now()) / 1000)), dos = n => String(n).padStart(2, '0');
+  $('#dias').textContent = Math.floor(s / 86400); $('#horas').textContent = dos(Math.floor(s % 86400 / 3600));
+  $('#min').textContent = dos(Math.floor(s % 3600 / 60)); $('#seg').textContent = dos(s % 60);
+};
+reloj(); setInterval(reloj, 1000);
+
+// Video con el sonido de los pajaritos: suena solo mientras está a la vista.
+// El navegador exige un toque antes de dejar sonar algo: se aprovecha el del sobre.
+const verde = $('#verde'), bs = $('#sonido'); let quiere = true, permiso = false, visto = false;
+const pintar = () => { bs.classList.toggle('mudo', verde.muted); bs.setAttribute('aria-label', verde.muted ? 'Activar el sonido del video' : 'Silenciar el video'); };
+const sonar = () => { if (!visto) return; verde.muted = !(quiere && permiso); verde.play().catch(() => { verde.muted = true; verde.play().catch(() => {}); }).finally(pintar); };
+window.permitirSonido = () => { permiso = true; verde.muted = false; verde.volume = 0; verde.play().then(() => { if (!visto) { verde.pause(); verde.currentTime = 0; } }).catch(() => {}).finally(() => { verde.volume = 1; }); };
+bs.onclick = () => { permiso = true; quiere = verde.muted; sonar(); };
+new IntersectionObserver(([e]) => { visto = e.isIntersecting; if (visto) sonar(); else if (!verde.paused) verde.pause(); }, { threshold: .35 }).observe(verde);
+document.addEventListener('visibilitychange', () => { if (document.hidden) verde.pause(); else sonar(); });
+verde.muted = true; pintar();
+
+// El formulario se abre con el botón
+$('#abrir').onclick = () => { $('#abrir').hidden = true; $('#ficha').hidden = false; $('#ficha').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+
+// Las invitaciones familiares pueden llevar ?grupo=4 al final del link
+const cupo = Math.min(10, Math.max(1, parseInt(new URLSearchParams(location.search).get('grupo'), 10) || 1));
+const cont = $('#personas'), form = $('#form'), agregar = $('#agregar'); let n = 0;
+const numerar = () => { [...cont.children].forEach((f, i) => { f.querySelector('legend').textContent = cupo > 1 ? 'Integrante ' + (i + 1) : 'Tus datos'; f.querySelector('.quitar').hidden = !i; }); agregar.hidden = cont.children.length >= cupo; };
+const bloque = () => {
+  const f = $('#tpl').content.firstElementChild.cloneNode(true), id = ++n;
+  f.querySelector('.dietas').innerHTML = ['Vegetariana','Vegana','Celíaca, sin TACC','Sin lactosa','Diabetes'].map(d => `<label class="op"><input type="checkbox" value="${d}"><span>${d}</span></label>`).join('');
+  f.querySelectorAll('[data-c=asiste]').forEach(r => { r.name = 'asiste' + id; r.onchange = () => { f.querySelector('.comida').hidden = r.value !== 'Sí'; }; });
+  f.querySelector('.quitar').onclick = () => { f.remove(); numerar(); };
+  cont.append(f); numerar(); };
+bloque(); agregar.onclick = bloque;
+
+// Si la página se actualiza mientras alguien escribe, se conserva lo escrito
+const campos = () => [...form.querySelectorAll('input')], hot = window.claude?.hot;
+const volver = d => { if (!d?.v) return; while (cont.children.length < d.p) bloque(); $('#abrir').hidden = d.a; $('#ficha').hidden = !d.a;
+  campos().forEach((c, i) => { if (/radio|checkbox/.test(c.type)) { if (d.v[i]) c.click(); } else c.value = d.v[i] || ''; }); };
+hot?.snapshot?.(() => ({ a: !$('#ficha').hidden, p: cont.children.length, v: campos().map(c => /radio|checkbox/.test(c.type) ? c.checked : c.value) }));
+if (hot?.ready) hot.ready(volver); else volver(hot?.data);
+
+form.onsubmit = async e => {
+  e.preventDefault();
+  const aviso = $('#aviso'), btn = form.querySelector('[type=submit]'), personas = []; aviso.textContent = '';
+  for (const f of cont.children) {
+    const nombre = f.querySelector('[data-c=nombre]').value.trim(), a = f.querySelector('[data-c=asiste]:checked');
+    if (!nombre || !a) { aviso.textContent = 'Completá el nombre y elegí si venís.'; return; }
+    const va = a.value === 'Sí', r = va ? [...f.querySelectorAll('[type=checkbox]:checked')].map(c => c.value) : [], otra = va ? f.querySelector('[data-c=otra]').value.trim() : '';
+    if (otra) r.push(otra);
+    personas.push({ nombre, asiste: a.value, restricciones: va ? r.join(', ') || 'Ninguna' : '' }); }
+  const telefono = $('#telefono').value.trim();
+  if (telefono.replace(/\D/g, '').length < 8) { aviso.textContent = 'Escribí tu WhatsApp con código de área.'; return; }
+  const listo = () => { form.reset(); form.hidden = true; $('#gracias').hidden = false; $('#gracias').focus(); $('#gracias-texto').textContent = personas.some(p => p.asiste === 'Sí') ? 'Nos vemos el 12 de marzo.' : 'Te vamos a extrañar.'; };
+  if (BODA.vistaPrevia) { $('#prueba').hidden = false; listo(); return; }
+  if (!BODA.planilla) { aviso.textContent = 'La confirmación todavía no está habilitada. Probá más tarde.'; return; }
+  btn.disabled = true; btn.textContent = 'Enviando…';
+  try {
+    const res = await fetch(BODA.planilla, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ personas, telefono, cancion: $('#cancion').value.trim(), cupo, web: $('#web').value }) });
+    if (!(await res.json()).ok) throw 0; listo();
+  } catch { aviso.textContent = 'La respuesta no se envió. Revisá tu conexión y tocá de nuevo.'; btn.disabled = false; btn.textContent = 'Enviar confirmación'; }
+};
+}
