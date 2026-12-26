@@ -44,7 +44,10 @@
 <style>
 section{padding:calc(var(--u)*17) 22px}
 h2{font:400 calc(var(--u)*15)/.95 Italianno,cursive;letter-spacing:0;color:var(--titulo)}
-.ico{width:62px;height:62px;margin:0 auto 12px;fill:none;stroke:var(--oro);stroke-width:1.800;stroke-linejoin:round;stroke-linecap:round}
+.ico{width:62px;height:62px;margin:0 auto 12px;fill:none;stroke:var(--oro);stroke-width:1.800;stroke-linejoin:round;stroke-linecap:round;transform-origin:50% 90%;animation:icono 2.8s ease-in-out infinite}
+/* los iconos se balancean apenas */
+@keyframes icono{0%,100%{transform:rotate(-5deg)}50%{transform:translateY(-4px) rotate(5deg)}}
+@media(prefers-reduced-motion:reduce){.ico{animation:none}}
 /* escritura de corrido y aparición: primero el título, después el texto */
 .barre{padding:.25em .35em;margin:-.12em -.35em -.2em;-webkit-mask:linear-gradient(98deg,#000 calc(var(--p,0)*114% - 14%),#0000 calc(var(--p,0)*114%));mask:linear-gradient(98deg,#000 calc(var(--p,0)*114% - 14%),#0000 calc(var(--p,0)*114%))}
 .luego{opacity:0;translate:0 14px;transition:opacity 1s ease,translate 1s ease}.luego.ve{opacity:1;translate:0 0}
