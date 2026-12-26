@@ -1,8 +1,8 @@
 {
 // ===== DATOS PARA COMPLETAR =====
 const BODA = {
-  planilla: '',        // dirección de la planilla donde llegan las respuestas
-  vistaPrevia: true    // pasar a false al publicar para los invitados
+  planilla: 'https://script.google.com/macros/s/AKfycby4r-mG7f4HwsBH5LPfXIuwPYv7lbX55d0QW__c9530kAHIT5kvwR0nu1glPeBZ3tNplA/exec',        // dirección de la planilla donde llegan las respuestas
+  vistaPrevia: false    // pasar a false al publicar para los invitados
 };
 const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
 
