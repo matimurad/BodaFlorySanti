@@ -36,3 +36,5 @@ legend{font:400 42px/1 Italianno,cursive;letter-spacing:0;color:var(--oliva-osc)
 #gracias{text-align:center;outline:0}#gracias .cur{font-size:64px;color:var(--oliva-osc)}
 .prueba{margin-top:14px;font-size:15px;color:var(--suave)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+.lugares{text-align:center;font-size:19px;color:var(--oliva-osc)}

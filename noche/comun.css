@@ -47,3 +47,5 @@ h2,.cuando .cur,.tapa h1,.apertura .cur,legend{background:linear-gradient(178deg
 #aviso{color:#ffb4a4}
 @media(min-width:620px){body{background:#0b0a09}.hoja,.apertura{box-shadow:0 0 60px #000}}
 #form .boton.sumar{color:var(--dorado)}
+
+.lugares{text-align:center;font-size:19px;color:var(--dorado)}

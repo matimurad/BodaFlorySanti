@@ -31,8 +31,10 @@ verde.muted = true; pintar();
 // El formulario se abre con el botón
 $('#abrir').onclick = () => { $('#abrir').hidden = true; $('#ficha').hidden = false; $('#ficha').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
 
-// Cada uno puede sumar invitados (hasta 10 personas en total). Con ?grupo=2 al final del link, el máximo es 2
-const cupo = Math.min(10, Math.max(1, parseInt(new URLSearchParams(location.search).get('grupo'), 10) || 10));
+// Cuántas personas puede anotar cada link, según el código de ?grupo=. Sin código (o con uno que no existe), una sola
+const GRUPOS = { k7mp: 2, r4tw: 3, h9xd: 4, b6qn: 5, w3zf: 6, t8vj: 7, m5cy: 8, p2gs: 9, d9rk: 10 };
+const cupo = GRUPOS[(new URLSearchParams(location.search).get('grupo') || '').trim().toLowerCase()] || 1;
+if (cupo > 1) { $('#lugares').textContent = `Reservamos ${cupo} lugares para ustedes`; $('#lugares').hidden = false; }
 const cont = $('#personas'), form = $('#form'), agregar = $('#agregar'); let n = 0;
 const numerar = () => { [...cont.children].forEach((f, i) => { f.querySelector('legend').textContent = i ? 'Invitado ' + (i + 1) : 'Tus datos'; f.querySelector('.quitar').hidden = !i; }); agregar.hidden = cont.children.length >= cupo; };
 const bloque = () => {
