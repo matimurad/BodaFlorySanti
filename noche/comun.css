@@ -49,3 +49,5 @@ h2,.cuando .cur,.tapa h1,.apertura .cur,legend{background:linear-gradient(178deg
 #form .boton.sumar{color:var(--dorado)}
 
 .lugares{text-align:center;font-size:19px;color:var(--dorado)}
+/* aire parejo a los dos lados del & */
+.apertura .cur b,.tapa h1 b{margin:0 .13em 0 -.05em}

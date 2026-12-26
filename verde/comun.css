@@ -38,3 +38,5 @@ legend{font:400 42px/1 Italianno,cursive;letter-spacing:0;color:var(--oliva-osc)
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
 .lugares{text-align:center;font-size:19px;color:var(--oliva-osc)}
+/* aire parejo a los dos lados del & */
+.apertura .cur b,.tapa h1 b{margin:0 .13em 0 -.05em}
