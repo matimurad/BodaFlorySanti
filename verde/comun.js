@@ -15,18 +15,10 @@ const reloj = () => {
 };
 reloj(); setInterval(reloj, 1000);
 
-// Video con el sonido de los pajaritos: suena solo mientras está a la vista.
-// El navegador exige un toque antes de dejar sonar algo: se aprovecha el del sobre.
-const verde = $('#verde'), bs = $('#sonido'); let quiere = true, permiso = false, visto = false;
-const pintar = () => { bs.classList.toggle('mudo', verde.muted); bs.setAttribute('aria-label', verde.muted ? 'Activar el sonido del video' : 'Silenciar el video'); };
-const sonar = () => { if (!visto) return; verde.muted = !(quiere && permiso) || !!(window.tema && !window.tema.paused); verde.play().catch(() => { verde.muted = true; verde.play().catch(() => {}); }).finally(pintar); };
-// Mientras suena la canción, el video va en silencio; al pausarla vuelven los pajaritos
-window.revisarVideo = () => { if (visto) sonar(); };
-window.permitirSonido = () => { permiso = true; if (window.tema) return; verde.muted = false; verde.volume = 0; verde.play().then(() => { if (!visto) { verde.pause(); verde.currentTime = 0; } }).catch(() => {}).finally(() => { verde.volume = 1; }); };
-bs.onclick = () => { permiso = true; quiere = verde.muted; if (quiere) window.tema?.pause(); sonar(); };
-new IntersectionObserver(([e]) => { visto = e.isIntersecting; if (visto) sonar(); else if (!verde.paused) verde.pause(); }, { threshold: .35 }).observe(verde);
-document.addEventListener('visibilitychange', () => { if (document.hidden) verde.pause(); else sonar(); });
-verde.muted = true; pintar();
+// El video del árbol va siempre en silencio y se reproduce solo mientras está a la vista
+const verde = $('#verde'); let visto = false; verde.muted = true;
+new IntersectionObserver(([e]) => { visto = e.isIntersecting; if (visto) verde.play().catch(() => {}); else verde.pause(); }, { threshold: .35 }).observe(verde);
+document.addEventListener('visibilitychange', () => { if (document.hidden) verde.pause(); else if (visto) verde.play().catch(() => {}); });
 
 // El formulario se abre con el botón
 $('#abrir').onclick = () => { $('#abrir').hidden = true; $('#ficha').hidden = false; $('#ficha').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
