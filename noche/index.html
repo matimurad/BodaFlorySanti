@@ -70,7 +70,7 @@ h2{font:400 calc(var(--u)*15)/.95 Italianno,cursive;letter-spacing:0;color:var(-
 </header>
 <section class="carta" style="padding-inline:8px">
   <p class="frase barre">Juntos elegimos caminar la vida.</p><p class="frase barre">Hoy celebramos ese amor con ustedes.</p>
-  <button type="button" class="disco" id="disco"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49" fill="#141412"/><g fill="none" stroke="#fff" stroke-opacity=".17"><circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="39"/><circle cx="50" cy="50" r="34"/><circle cx="50" cy="50" r="29"/><circle cx="50" cy="50" r="24"/></g><path d="M50 50 22 13a46 46 0 0 1 16-8ZM50 50l28 37a46 46 0 0 1-16 8Z" fill="#fff" opacity=".2"/><circle cx="50" cy="50" r="18" fill="#c39a4a"/><circle cx="50" cy="50" r="48.500" fill="none" stroke="#c39a4a" stroke-width="1"/><path d="M50 60C40 52 38 48 39.500 44.500 41.500 40.500 48 41 50 46c2-5 8.500-5.500 10.500-1.500C62 48 60 52 50 60Z" fill="#fffaf0"/><circle cx="50" cy="50" r="2" fill="#141412"/></svg>Tocá para escuchar nuestra canción<small id="cancionfalta">Canción a completar</small></button>
+  <button type="button" class="disco" id="disco"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49" fill="#141412"/><g fill="none" stroke="#fff" stroke-opacity=".17"><circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="39"/><circle cx="50" cy="50" r="34"/><circle cx="50" cy="50" r="29"/><circle cx="50" cy="50" r="24"/></g><path d="M50 50 22 13a46 46 0 0 1 16-8ZM50 50l28 37a46 46 0 0 1-16 8Z" fill="#fff" opacity=".2"/><circle cx="50" cy="50" r="18" fill="#c39a4a"/><circle cx="50" cy="50" r="48.500" fill="none" stroke="#c39a4a" stroke-width="1"/><path d="M50 60C40 52 38 48 39.500 44.500 41.500 40.500 48 41 50 46c2-5 8.500-5.500 10.500-1.500C62 48 60 52 50 60Z" fill="#fffaf0"/><circle cx="50" cy="50" r="2" fill="#141412"/></svg><span id="discotexto">Tocá para escuchar nuestra canción</span><small id="cancionfalta">Canción a completar</small></button>
 </section>
 
 <style>
@@ -177,7 +177,7 @@ h2{font:400 calc(var(--u)*15)/.95 Italianno,cursive;letter-spacing:0;color:var(-
   <div class="comida" hidden><div role="group" aria-label="Alimentación"><p>¿Tenés alguna restricción alimentaria?</p><div class="ops dietas"></div></div>
     <label>Otra alergia o aclaración<input type="text" data-c="otra" maxlength="200"></label></div>
   <button type="button" class="liso quitar" hidden>Quitar</button></fieldset></template>
-<script src="comun.js?v=f968dc5a"></script>
+<script src="comun.js?v=9d1f3c98"></script>
 <script>
 {
 const ap = document.getElementById('apertura'), lento = !matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -194,13 +194,19 @@ const armar = async sec => { const h = sec.querySelector('h2'), resto = [...sec.
   let cola = Promise.resolve(); resto.forEach(e => { alVerse(e, .15).then(() => { cola = cola.then(() => { e.classList.add('ve'); return pausa(220); }); }); }); };
 document.getElementById('disco').classList.add('luego');
 const entrar = () => { document.body.classList.remove('cerrado'); document.body.classList.add('lista'); ap.classList.add('fin'); portada(); document.querySelectorAll('main section:not(.carta)').forEach(armar); setTimeout(() => ap.remove(), 1300); };
-const abrir = () => { if (ap.classList.contains('abre')) return; ap.classList.add('abre'); window.permitirSonido?.(); setTimeout(entrar, lento ? 1500 : 100); };
+const abrir = () => { if (ap.classList.contains('abre')) return; ap.classList.add('abre'); window.tema?.play().catch(() => {}); window.permitirSonido?.(); setTimeout(entrar, lento ? 1500 : 100); };
 if (document.getElementById('ficha').hidden) { document.body.classList.add('cerrado'); scrollTo(0, 0); ap.onclick = abrir; } else entrar();
 
 // Disco: cuando esté el tema, poner el archivo en CANCION (por ejemplo 'assets/cancion.mp3')
-const CANCION = '', disco = document.getElementById('disco'), tema = CANCION ? new Audio(CANCION) : null;
+const CANCION = 'assets/cancion.mp3', disco = document.getElementById('disco'), tema = CANCION ? new Audio(CANCION) : null;
 if (tema) { tema.loop = true; document.getElementById('cancionfalta').remove(); }
-disco.onclick = () => { const g = disco.classList.toggle('gira'); if (tema) g ? tema.play() : tema.pause(); };
+disco.onclick = () => { if (!tema) disco.classList.toggle('gira'); else if (tema.paused) tema.play().catch(() => {}); else tema.pause(); };
+if (tema) {
+  // La canción arranca con el toque del sobre y el disco gira mientras suena
+  tema.preload = 'auto'; window.tema = tema; let volver = false;
+  tema.onplay = tema.onpause = () => { disco.classList.toggle('gira', !tema.paused); document.getElementById('discotexto').textContent = tema.paused ? 'Tocá para escuchar nuestra canción' : 'Tocá para pausar nuestra canción'; window.revisarVideo?.(); };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { volver = !tema.paused; tema.pause(); } else if (volver) tema.play().catch(() => {}); });
+}
 // El video del espejo no tiene sonido
 const esp = document.querySelector('video.mudo'); new IntersectionObserver(([e]) => e.isIntersecting ? esp.play().catch(() => {}) : esp.pause(), { threshold: .2 }).observe(esp);
 }

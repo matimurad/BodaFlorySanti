@@ -19,9 +19,11 @@ reloj(); setInterval(reloj, 1000);
 // El navegador exige un toque antes de dejar sonar algo: se aprovecha el del sobre.
 const verde = $('#verde'), bs = $('#sonido'); let quiere = true, permiso = false, visto = false;
 const pintar = () => { bs.classList.toggle('mudo', verde.muted); bs.setAttribute('aria-label', verde.muted ? 'Activar el sonido del video' : 'Silenciar el video'); };
-const sonar = () => { if (!visto) return; verde.muted = !(quiere && permiso); verde.play().catch(() => { verde.muted = true; verde.play().catch(() => {}); }).finally(pintar); };
-window.permitirSonido = () => { permiso = true; verde.muted = false; verde.volume = 0; verde.play().then(() => { if (!visto) { verde.pause(); verde.currentTime = 0; } }).catch(() => {}).finally(() => { verde.volume = 1; }); };
-bs.onclick = () => { permiso = true; quiere = verde.muted; sonar(); };
+const sonar = () => { if (!visto) return; verde.muted = !(quiere && permiso) || !!(window.tema && !window.tema.paused); verde.play().catch(() => { verde.muted = true; verde.play().catch(() => {}); }).finally(pintar); };
+// Mientras suena la canción, el video va en silencio; al pausarla vuelven los pajaritos
+window.revisarVideo = () => { if (visto) sonar(); };
+window.permitirSonido = () => { permiso = true; if (window.tema) return; verde.muted = false; verde.volume = 0; verde.play().then(() => { if (!visto) { verde.pause(); verde.currentTime = 0; } }).catch(() => {}).finally(() => { verde.volume = 1; }); };
+bs.onclick = () => { permiso = true; quiere = verde.muted; if (quiere) window.tema?.pause(); sonar(); };
 new IntersectionObserver(([e]) => { visto = e.isIntersecting; if (visto) sonar(); else if (!verde.paused) verde.pause(); }, { threshold: .35 }).observe(verde);
 document.addEventListener('visibilitychange', () => { if (document.hidden) verde.pause(); else sonar(); });
 verde.muted = true; pintar();
