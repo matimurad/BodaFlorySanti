@@ -126,6 +126,11 @@ h2{font:400 calc(var(--u)*15)/.95 Italianno,cursive;letter-spacing:0;color:var(-
 .vestir .reservado h3{margin-top:0;color:var(--dorado)}
 .reservado ul{list-style:none;display:flex;justify-content:center;gap:4%;margin-top:20px}
 .reservado li{min-width:0}.reservado img{display:block;height:auto;width:100%;filter:drop-shadow(0 3px 7px #0003)}
+/* los vestidos se mecen desde los breteles, como con una brisa */
+.reservado img{transform-origin:50% 4%;animation:brisa 3.6s ease-in-out infinite alternate}
+.reservado li:nth-child(2) img{animation-duration:4.3s;animation-delay:-1.6s}.reservado li:nth-child(3) img{animation-duration:3.9s;animation-delay:-2.7s}
+@keyframes brisa{from{transform:rotate(-.9deg) skewX(1.2deg)}to{transform:rotate(.9deg) skewX(-1.2deg)}}
+@media(prefers-reduced-motion:reduce){.reservado img{animation:none}}
 .reservado span{display:block;margin-top:8px;font-size:18px}
 .tonos{list-style:none;display:flex;justify-content:center;gap:calc(var(--u)*1.300);margin-top:16px}
 .tonos li{width:calc(var(--u)*9);aspect-ratio:1/1.720;background:var(--c);box-shadow:0 0 0 1px var(--oro)}
