@@ -31,17 +31,22 @@ verde.muted = true; pintar();
 // El formulario se abre con el botón
 $('#abrir').onclick = () => { $('#abrir').hidden = true; $('#ficha').hidden = false; $('#ficha').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
 
-// Las invitaciones familiares pueden llevar ?grupo=4 al final del link
-const cupo = Math.min(10, Math.max(1, parseInt(new URLSearchParams(location.search).get('grupo'), 10) || 1));
+// Cada uno puede sumar invitados (hasta 10 personas en total). Con ?grupo=2 al final del link, el máximo es 2
+const cupo = Math.min(10, Math.max(1, parseInt(new URLSearchParams(location.search).get('grupo'), 10) || 10));
 const cont = $('#personas'), form = $('#form'), agregar = $('#agregar'); let n = 0;
-const numerar = () => { [...cont.children].forEach((f, i) => { f.querySelector('legend').textContent = cupo > 1 ? 'Integrante ' + (i + 1) : 'Tus datos'; f.querySelector('.quitar').hidden = !i; }); agregar.hidden = cont.children.length >= cupo; };
+const numerar = () => { [...cont.children].forEach((f, i) => { f.querySelector('legend').textContent = i ? 'Invitado ' + (i + 1) : 'Tus datos'; f.querySelector('.quitar').hidden = !i; }); agregar.hidden = cont.children.length >= cupo; };
 const bloque = () => {
   const f = $('#tpl').content.firstElementChild.cloneNode(true), id = ++n;
   f.querySelector('.dietas').innerHTML = ['Vegetariana','Vegana','Celíaca, sin TACC','Sin lactosa','Diabetes'].map(d => `<label class="op"><input type="checkbox" value="${d}"><span>${d}</span></label>`).join('');
   f.querySelectorAll('[data-c=asiste]').forEach(r => { r.name = 'asiste' + id; r.onchange = () => { f.querySelector('.comida').hidden = r.value !== 'Sí'; }; });
   f.querySelector('.quitar').onclick = () => { f.remove(); numerar(); };
+  if (cont.children.length) { // los invitados que se suman se completan en tercera persona
+    f.querySelector('[data-c=nombre]').autocomplete = 'off'; f.querySelector('[role=group] p').textContent = '¿Viene?';
+    const [si, no] = f.querySelectorAll('.ops:not(.dietas) .op span'); si.textContent = 'Sí, viene'; no.textContent = 'No puede venir';
+    f.querySelector('.comida p').textContent = '¿Tiene alguna restricción alimentaria?'; }
   cont.append(f); numerar(); };
-bloque(); agregar.onclick = bloque;
+bloque();
+agregar.onclick = () => { bloque(); const f = cont.lastElementChild; f.scrollIntoView({ behavior: 'smooth', block: 'start' }); f.querySelector('[data-c=nombre]').focus({ preventScroll: true }); };
 
 // Si la página se actualiza mientras alguien escribe, se conserva lo escrito
 const campos = () => [...form.querySelectorAll('input')], hot = window.claude?.hot;
@@ -55,7 +60,7 @@ form.onsubmit = async e => {
   const aviso = $('#aviso'), btn = form.querySelector('[type=submit]'), personas = []; aviso.textContent = '';
   for (const f of cont.children) {
     const nombre = f.querySelector('[data-c=nombre]').value.trim(), a = f.querySelector('[data-c=asiste]:checked');
-    if (!nombre || !a) { aviso.textContent = 'Completá el nombre y elegí si venís.'; return; }
+    if (!nombre || !a) { aviso.textContent = f === cont.firstElementChild ? 'Completá tu nombre y elegí si venís.' : 'Completá el nombre de cada invitado y elegí si viene.'; return; }
     const va = a.value === 'Sí', r = va ? [...f.querySelectorAll('[type=checkbox]:checked')].map(c => c.value) : [], otra = va ? f.querySelector('[data-c=otra]').value.trim() : '';
     if (otra) r.push(otra);
     personas.push({ nombre, asiste: a.value, restricciones: va ? r.join(', ') || 'Ninguna' : '' }); }

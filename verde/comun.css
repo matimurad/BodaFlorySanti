@@ -30,6 +30,7 @@ legend{font:400 42px/1 Italianno,cursive;letter-spacing:0;color:var(--oliva-osc)
 .op input:focus-visible+span{outline:3px solid var(--oro);outline-offset:2px}
 #form .boton{width:100%}
 .liso{font:inherit;letter-spacing:inherit;background:none;border:0;color:var(--oliva-osc);text-decoration:underline;text-underline-offset:4px;min-height:44px;cursor:pointer}
+.boton.sumar{background:none;border:1px solid var(--oro);color:inherit;box-shadow:none;outline:0;justify-self:stretch}.persona{scroll-margin-top:20px}
 #aviso{color:#8d1f14}#aviso:empty{display:none}
 .trampa{position:absolute!important;left:-9999px}
 #gracias{text-align:center;outline:0}#gracias .cur{font-size:64px;color:var(--oliva-osc)}
