@@ -8,7 +8,7 @@
 html{scroll-behavior:smooth;background:var(--papel)}
 body{background:var(--papel);color:var(--tinta);font:italic 400 17px/1.5 Simonetta,"Palatino Linotype",serif;letter-spacing:-.015em;text-align:center;overflow-x:clip}
 body.cerrado{overflow:hidden;height:100svh}
-.hoja{width:min(100%,var(--col));margin:auto;position:relative;overflow:hidden;background:var(--papel)}
+.hoja{width:min(100%,var(--col));margin:auto;position:relative;overflow:hidden;overflow:clip;background:var(--papel)}
 @media(min-width:620px){body{background:#e9ebdf}.hoja,.apertura{box-shadow:0 0 50px #4a542733}}
 img,video,svg{display:block}
 a{color:inherit}
