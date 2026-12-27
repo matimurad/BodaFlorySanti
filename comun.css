@@ -40,8 +40,8 @@ legend{font:400 42px/1 Italianno,cursive;letter-spacing:0;color:var(--oliva-osc)
 /* ===== NOCHE ===== */
 :root{color-scheme:dark;--tinta:#f4eee0;--suave:#bdb39d;--oliva:#d9b25c;--oliva-osc:#d9b25c;--dorado:#edc766;--titulo:#edc766;--papel:#131211;--noche:#131211;--zona:#1b1a17;--carta:#211f1c;--luz:radial-gradient(closest-side,#5a4b30 0,#40362399 55%,#0000)}
 .boton,#form .boton{color:#15130f}
-h2,.cuando .cur,.tapa h1,.apertura .cur,legend{background:linear-gradient(178deg,#fff3c4 20%,#f3cf6b 44%,#d39a2f 66%,#f7dc8c 86%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.tapa h1 b,.apertura .cur b{color:inherit}
+h2,.cuando .cur,.tapa h1 b,.apertura .cur b,legend{background:linear-gradient(178deg,#fff3c4 20%,#f3cf6b 44%,#d39a2f 66%,#f7dc8c 86%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tapa h1,.apertura .cur{color:var(--tinta)}main .tapa h1 b,.tapa h1 b,.apertura .cur b{color:transparent;padding:.15em .12em;-webkit-box-decoration-break:clone}
 .apertura .cur,.cuando .cur{padding:.15em .3em}
 .op input:checked+span{color:#15130f}
 #aviso{color:#ffb4a4}
@@ -50,4 +50,4 @@ h2,.cuando .cur,.tapa h1,.apertura .cur,legend{background:linear-gradient(178deg
 
 .lugares{text-align:center;font-size:19px;color:var(--dorado)}
 /* aire parejo a los dos lados del & */
-.apertura .cur b,.tapa h1 b{margin:0 .13em 0 -.05em}
+.apertura .cur b,.tapa h1 b{margin:0 .01em 0 -.17em}
