@@ -25,10 +25,10 @@ $('#abrir').onclick = () => { $('#abrir').hidden = true; $('#ficha').hidden = fa
 
 // Cuántas personas puede anotar cada link, según el código de ?grupo=. Sin código (o con uno que no existe), una sola
 const GRUPOS = { k7mp: 2, r4tw: 3, h9xd: 4, b6qn: 5, w3zf: 6, t8vj: 7, m5cy: 8, p2gs: 9, d9rk: 10 };
-const cupo = GRUPOS[(new URLSearchParams(location.search).get('grupo') || '').trim().toLowerCase()] || 1;
+let grupo = '', cupo = GRUPOS[(new URLSearchParams(location.search).get('grupo') || '').trim().toLowerCase()] || 1;
 if (cupo > 1) { $('#lugares').textContent = `Reservamos ${cupo} lugares para ustedes`; $('#lugares').hidden = false; }
 const cont = $('#personas'), form = $('#form'), agregar = $('#agregar'); let n = 0;
-const numerar = () => { [...cont.children].forEach((f, i) => { f.querySelector('legend').textContent = i ? 'Invitado ' + (i + 1) : 'Tus datos'; f.querySelector('.quitar').hidden = !i; }); agregar.hidden = cont.children.length >= cupo; };
+const numerar = () => { [...cont.children].forEach((f, i) => { f.querySelector('legend').textContent = i ? 'Invitado ' + (i + 1) : 'Tus datos'; f.querySelector('.quitar').hidden = !i || !!grupo; }); agregar.hidden = cont.children.length >= cupo; };
 const bloque = () => {
   const f = $('#tpl').content.firstElementChild.cloneNode(true), id = ++n;
   f.querySelector('.dietas').innerHTML = ['Vegetariana','Vegana','Celíaca, sin TACC','Sin lactosa','Diabetes'].map(d => `<label class="op"><input type="checkbox" value="${d}"><span>${d}</span></label>`).join('');
@@ -40,6 +40,21 @@ const bloque = () => {
     f.querySelector('.comida p').textContent = '¿Tiene alguna restricción alimentaria?'; }
   cont.append(f); numerar(); };
 bloque();
+
+// Link personal (…/#apellido): trae de la planilla los nombres y los lugares de esa invitación
+const personal = (location.hash.match(/^#([a-z0-9-]+)$/i) || [])[1];
+if (personal && BODA.planilla) (async () => {
+  const lug = $('#lugares'); form.hidden = true;
+  const carga = document.createElement('p'); carga.className = 'lugares'; carga.textContent = 'Buscando tu invitación…'; form.before(carga);
+  let d; for (let i = 0; i < 3 && !d; i++) { try { d = await (await fetch(BODA.planilla + '?i=' + personal.toLowerCase())).json(); } catch { await new Promise(r => setTimeout(r, 1200)); } }
+  if (!d) { carga.textContent = 'No pudimos cargar tu invitación. Revisá tu conexión y volvé a abrir el link.'; return; }
+  carga.remove(); form.hidden = false;
+  if (!d.ok) return;
+  grupo = personal.toLowerCase(); cupo = d.lugares; cont.replaceChildren();
+  d.personas.forEach(nombre => { bloque(); const c = cont.lastElementChild.querySelector('[data-c=nombre]'); c.value = nombre; if (!nombre) c.placeholder = 'Nombre de tu acompañante'; });
+  lug.textContent = cupo > 1 ? `Reservamos ${cupo} lugares para ustedes` : `${d.personas[0].split(' ')[0]}, reservamos tu lugar`; lug.hidden = false;
+  $('#telefono').closest('label').hidden = true;
+})();
 agregar.onclick = () => { bloque(); const f = cont.lastElementChild; f.scrollIntoView({ behavior: 'smooth', block: 'start' }); f.querySelector('[data-c=nombre]').focus({ preventScroll: true }); };
 
 // Si la página se actualiza mientras alguien escribe, se conserva lo escrito
@@ -53,19 +68,19 @@ form.onsubmit = async e => {
   e.preventDefault();
   const aviso = $('#aviso'), btn = form.querySelector('[type=submit]'), personas = []; aviso.textContent = '';
   for (const f of cont.children) {
-    const nombre = f.querySelector('[data-c=nombre]').value.trim(), a = f.querySelector('[data-c=asiste]:checked');
+    const a = f.querySelector('[data-c=asiste]:checked'), nombre = f.querySelector('[data-c=nombre]').value.trim() || (grupo && f !== cont.firstElementChild && a?.value === 'No' ? 'Acompañante' : '');
     if (!nombre || !a) { aviso.textContent = f === cont.firstElementChild ? 'Completá tu nombre y elegí si venís.' : 'Completá el nombre de cada invitado y elegí si viene.'; return; }
     const va = a.value === 'Sí', r = va ? [...f.querySelectorAll('[type=checkbox]:checked')].map(c => c.value) : [], otra = va ? f.querySelector('[data-c=otra]').value.trim() : '';
     if (otra) r.push(otra);
     personas.push({ nombre, asiste: a.value, restricciones: va ? r.join(', ') || 'Ninguna' : '' }); }
   const telefono = $('#telefono').value.trim();
-  if (telefono.replace(/\D/g, '').length < 8) { aviso.textContent = 'Escribí tu WhatsApp con código de área.'; return; }
+  if (!grupo && telefono.replace(/\D/g, '').length < 8) { aviso.textContent = 'Escribí tu WhatsApp con código de área.'; return; }
   const listo = () => { form.reset(); form.hidden = true; $('#gracias').hidden = false; $('#gracias').focus(); $('#gracias-texto').textContent = personas.some(p => p.asiste === 'Sí') ? 'Nos vemos el 12 de marzo.' : 'Te vamos a extrañar.'; };
   if (BODA.vistaPrevia) { $('#prueba').hidden = false; listo(); return; }
   if (!BODA.planilla) { aviso.textContent = 'La confirmación todavía no está habilitada. Probá más tarde.'; return; }
   btn.disabled = true; btn.textContent = 'Enviando…';
   try {
-    const res = await fetch(BODA.planilla, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ personas, telefono, cancion: $('#cancion').value.trim(), cupo, web: $('#web').value }) });
+    const res = await fetch(BODA.planilla, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ personas, telefono, cancion: $('#cancion').value.trim(), cupo, grupo, web: $('#web').value }) });
     if (!(await res.json()).ok) throw 0; listo();
   } catch { aviso.textContent = 'La respuesta no se envió. Revisá tu conexión y tocá de nuevo.'; btn.disabled = false; btn.textContent = 'Enviar confirmación'; }
 };
